@@ -29,9 +29,9 @@ app.use(express.urlencoded({extended:true}));
 app.use(cookieParser());
 
 const corsOption ={
-    origin:  [ 'http://localhost:5173', 
-               'http://localhost:5174', 
-               'http://localhost:5175'
+    origin:  [ 'https://job-portal-e586.onrender.com/', 
+               'https://job-portal-e586.onrender.com/', 
+               'https://job-portal-e586.onrender.com/'
          ],
     credentials:true
 }
