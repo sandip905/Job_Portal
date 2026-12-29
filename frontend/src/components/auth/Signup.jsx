@@ -15,7 +15,7 @@ import { Loader2 } from "lucide-react";
 
 
 const Signup = () => {
-  const [input, setInput] = useState({
+  const [input, setInput] = useState({ 
     fullname: "",
     email: "",
     phoneNumber: "",
