@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+.hero-scene {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 900px;
+}
+
+.hero-glow {
+  position: absolute;
+  width: min(60vw, 42rem);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.3;
+}
+
+.hero-glow-violet {
+  top: -55%;
+  right: -14%;
+  background: radial-gradient(circle, rgb(167 139 250 / 65%), transparent 68%);
+}
+
+.hero-glow-blue {
+  bottom: -72%;
+  left: -12%;
+  background: radial-gradient(circle, rgb(96 165 250 / 45%), transparent 68%);
+}
+
+.hero-portal-scene {
+  position: absolute;
+  top: 50%;
+  right: max(-8rem, calc((100vw - 90rem) / 2));
+  width: clamp(18rem, 38vw, 36rem);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  transform-style: preserve-3d;
+  animation: hero-float 10s ease-in-out infinite;
+}
+
+.hero-portal-halo {
+  position: absolute;
+  inset: 20%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(167 139 250 / 24%), rgb(96 165 250 / 8%) 42%, transparent 70%);
+  filter: blur(20px);
+}
+
+.hero-portal-ring {
+  position: absolute;
+  inset: 15%;
+  border: 13px solid transparent;
+  border-radius: 50%;
+  background:
+    linear-gradient(transparent, transparent) padding-box,
+    conic-gradient(from 25deg, rgb(106 56 194 / 10%), #a78bfa, #60a5fa, rgb(106 56 194 / 15%), #c4b5fd) border-box;
+  box-shadow: 0 16px 38px rgb(106 56 194 / 12%), inset 0 0 24px rgb(106 56 194 / 8%);
+  transform-style: preserve-3d;
+}
+
+.hero-portal-ring-back {
+  transform: rotateX(68deg) rotateZ(-28deg) translateZ(-30px);
+  animation: hero-ring-turn 20s linear infinite;
+}
+
+.hero-portal-ring-front {
+  inset: 22%;
+  border-width: 9px;
+  background:
+    linear-gradient(transparent, transparent) padding-box,
+    conic-gradient(from 205deg, #c4b5fd, rgb(106 56 194 / 15%), #93c5fd, #8b5cf6, #c4b5fd) border-box;
+  transform: rotateY(64deg) rotateZ(24deg) translateZ(30px);
+  animation: hero-ring-turn 16s linear infinite reverse;
+}
+
+.hero-portal-core {
+  position: absolute;
+  top: 35%;
+  left: 35%;
+  width: 30%;
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 85%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 25%, #fff 0%, #ddd1ff 24%, #a78bfa 58%, #6a38c2 100%);
+  box-shadow: inset -14px -18px 30px rgb(52 38 116 / 15%), 0 20px 60px rgb(106 56 194 / 28%);
+  animation: hero-orb-breathe 7s ease-in-out infinite;
+}
+
+.hero-portal-particle {
+  position: absolute;
+  z-index: 1;
+  width: 5%;
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 85%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #fff, #93c5fd 45%, #6a38c2);
+  box-shadow: 0 5px 18px rgb(106 56 194 / 28%);
+}
+
+.hero-portal-particle-one {
+  top: 22%;
+  right: 22%;
+  animation: hero-float 6s ease-in-out infinite;
+}
+
+.hero-portal-particle-two {
+  bottom: 21%;
+  left: 21%;
+  width: 3.5%;
+  background: radial-gradient(circle at 30% 25%, #fff, #f0abfc 45%, #8b5cf6);
+  animation: hero-float 8s ease-in-out infinite reverse;
+}
+
+.hero-float-card {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 85%);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, rgb(255 255 255 / 88%), rgb(245 243 255 / 72%));
+  box-shadow: 0 18px 50px rgb(70 52 122 / 13%), inset 0 1px 0 white;
+  backdrop-filter: blur(12px);
+  transform-style: preserve-3d;
+}
+
+.hero-float-card-main {
+  top: 27%;
+  left: 2%;
+  padding: 0.85rem 1rem;
+  animation: hero-card-drift 8s ease-in-out infinite;
+}
+
+.hero-card-icon {
+  width: 2.3rem;
+  aspect-ratio: 1;
+  border-radius: 0.75rem;
+  background: linear-gradient(145deg, #a78bfa, #6a38c2);
+  box-shadow: inset 0 1px 3px rgb(255 255 255 / 60%), 0 5px 12px rgb(106 56 194 / 20%);
+}
+
+.hero-card-copy,
+.hero-match-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.hero-card-eyebrow {
+  color: #6b5b8d;
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.hero-card-line {
+  width: 5rem;
+  height: 0.28rem;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #c4b5fd, #e9e5f5);
+}
+
+.hero-card-line-short {
+  width: 3.2rem;
+  background: #e9e5f5;
+}
+
+.hero-card-action {
+  width: 1.2rem;
+  height: 0.45rem;
+  margin-left: 0.2rem;
+  border-radius: 9999px;
+  background: #c4b5fd;
+}
+
+.hero-float-card-match {
+  right: 1%;
+  bottom: 25%;
+  padding: 0.7rem 0.9rem;
+  animation: hero-card-drift 7s ease-in-out infinite reverse;
+}
+
+.hero-match-dot {
+  width: 0.65rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 4px rgb(52 211 153 / 14%), 0 0 14px rgb(52 211 153 / 45%);
+}
+
+.hero-match-score {
+  color: #6a38c2;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+@keyframes hero-float {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -16px;
+  }
+}
+
+@keyframes hero-orb-breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes hero-card-drift {
+  0%, 100% {
+    translate: 0 0;
+    rotate: -4deg;
+  }
+  50% {
+    translate: 0 -12px;
+    rotate: 0deg;
+  }
+}
+
+@keyframes hero-ring-turn {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-portal-scene {
+    top: 82%;
+    right: -8rem;
+    width: 20rem;
+    opacity: 0.32;
+  }
+
+  .hero-float-card {
+    display: none;
+  }
+
+  .hero-glow {
+    opacity: 0.2;
+  }
+
+  .hero-cube-one {
+    left: 4%;
+  }
+
+  .hero-cube-two {
+    right: 5%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-portal-scene,
+  .hero-portal-ring,
+  .hero-portal-core,
+  .hero-portal-particle,
+  .hero-float-card {
+    animation: none;
+  }
+}
